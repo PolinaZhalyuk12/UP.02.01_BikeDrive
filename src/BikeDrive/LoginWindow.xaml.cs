@@ -4,7 +4,10 @@ using BikeDrive.Helpers;
 using Microsoft.EntityFrameworkCore;
 
 namespace BikeDrive;
-
+/// <summary>
+/// Класс отвечает за отображение и обработку окна авторизации пользователя.
+/// Предоставляет методы для отображения формы входа, проверки учётных данных и управления сеансом.
+/// </summary>
 public partial class LoginWindow : Window
 {
     public LoginWindow()
