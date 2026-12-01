@@ -11,7 +11,6 @@ public partial class OrdersWindow : Window
 {
     private bool editWindowOpened = false;
 
-    // кнопка "Удалить" в строках видна только администратору
     public Visibility DeleteVisibility => Session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
 
     public OrdersWindow()
@@ -73,7 +72,6 @@ public partial class OrdersWindow : Window
             return;
         }
 
-        // менеджер заказы только смотрит
         if (Session.IsAdmin)
         {
             OrdersList.SelectedItem = null;

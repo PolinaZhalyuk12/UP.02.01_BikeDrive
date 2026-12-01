@@ -11,13 +11,11 @@ public static class ImageHelper
     private const double MaxWidth = 300;
     private const double MaxHeight = 200;
 
-    // Путь в базе хранится относительно папки приложения
     public static string GetFullPath(string relativePath)
     {
         return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
     }
 
-    // Если фото нет или файл потерялся - возвращаем заглушку
     public static BitmapImage LoadImage(string relativePath)
     {
         string fullPath = GetFullPath(PlaceholderPath);
@@ -28,7 +26,6 @@ public static class ImageHelper
 
         var image = new BitmapImage();
         image.BeginInit();
-        // OnLoad - чтобы файл не оставался заблокированным и его можно было удалить
         image.CacheOption = BitmapCacheOption.OnLoad;
         image.UriSource = new Uri(fullPath);
         image.EndInit();
@@ -36,8 +33,6 @@ public static class ImageHelper
         return image;
     }
 
-    // Копирует выбранную картинку в папку приложения, уменьшив до 300x200.
-    // Возвращает путь, который нужно записать в базу.
     public static string SaveProductPhoto(string sourceFile)
     {
         var source = new BitmapImage();
@@ -85,7 +80,7 @@ public static class ImageHelper
         }
         catch (IOException)
         {
-            // файл занят - не страшно, фото в базе уже заменено
+
         }
     }
 }

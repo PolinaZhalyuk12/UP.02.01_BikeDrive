@@ -11,7 +11,6 @@ public partial class ProductsWindow : Window
 {
     private List<Product> allProducts;
 
-    // чтобы нельзя было открыть сразу несколько окон редактирования
     private bool editWindowOpened = false;
 
     public ProductsWindow()
@@ -41,7 +40,6 @@ public partial class ProductsWindow : Window
         };
         FilterBox.SelectedIndex = 0;
 
-        // гость и клиент видят только список
         if (!Session.CanSearch)
         {
             ToolsPanel.Visibility = Visibility.Collapsed;
@@ -75,7 +73,6 @@ public partial class ProductsWindow : Window
         UpdateList();
     }
 
-    // Поиск, фильтр и сортировка работают вместе, каждый раз пересчитываем список целиком
     private void UpdateList()
     {
         if (allProducts == null)
@@ -151,7 +148,6 @@ public partial class ProductsWindow : Window
         UpdateList();
     }
 
-    // Открыть окно добавления/редактирования. productId == null - добавление
     private void OpenEditWindow(int? productId)
     {
         if (editWindowOpened)
@@ -180,7 +176,6 @@ public partial class ProductsWindow : Window
             return;
         }
 
-        // редактировать может только администратор
         if (Session.IsAdmin)
         {
             ProductsList.SelectedItem = null;
@@ -208,7 +203,6 @@ public partial class ProductsWindow : Window
                 return;
             }
 
-            // товар из заказа удалять нельзя
             if (db.OrderItems.Any(i => i.ProductId == productId))
             {
                 MessageHelper.ShowWarning("Товар «" + product.ProductName + "» присутствует в заказах, поэтому его нельзя удалить. " +

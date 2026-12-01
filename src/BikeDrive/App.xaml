@@ -4,7 +4,6 @@
              StartupUri="LoginWindow.xaml">
     <Application.Resources>
 
-        <!-- цвета из руководства по стилю -->
         <SolidColorBrush x:Key="MainBrush" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="SecondBrush" Color="#6A5ACD"/>
         <SolidColorBrush x:Key="AccentBrush" Color="#4B0082"/>

@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BikeDrive;
 
-// Строка состава заказа в форме
 public class OrderItemRow
 {
     public int ProductId { get; set; }
@@ -110,7 +109,6 @@ public partial class OrderEditWindow : Window
             return;
         }
 
-        // если такой товар уже есть в заказе - увеличиваем количество
         var existing = items.FirstOrDefault(i => i.ProductId == product.ProductId);
         if (existing != null)
         {
@@ -213,7 +211,6 @@ public partial class OrderEditWindow : Window
             order.OrderDate = OrderDatePicker.SelectedDate.Value;
             order.DeliveryDate = DeliveryDatePicker.SelectedDate.Value;
 
-            // сравниваем старый состав с новым: удаляем лишнее, обновляем количество, добавляем новое
             var oldItems = order.OrderItems.ToList();
             foreach (var old in oldItems)
             {
