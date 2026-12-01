@@ -10,8 +10,8 @@ namespace BikeDrive;
 public partial class ProductEditWindow : Window
 {
     private readonly int? productId;
-    private string currentPhoto;      // путь к фото, который сейчас лежит в базе
-    private string selectedPhotoFile; // файл, который администратор выбрал, но ещё не сохранил
+    private string currentPhoto;      
+    private string selectedPhotoFile; 
 
     private readonly CultureInfo russian = new CultureInfo("ru-RU");
 
@@ -25,7 +25,6 @@ public partial class ProductEditWindow : Window
         if (productId == null)
         {
             HeaderText.Text = "Добавление товара";
-            // ID при добавлении не показываем
             IdLabel.Visibility = Visibility.Collapsed;
             IdBox.Visibility = Visibility.Collapsed;
             PriceBox.Text = "0";
@@ -56,7 +55,6 @@ public partial class ProductEditWindow : Window
         if (product == null)
         {
             MessageHelper.ShowError("Этот товар уже удалён из базы данных. Список товаров будет обновлён.");
-            // DialogResult нельзя ставить в конструкторе, поэтому закрываем окно после загрузки
             Loaded += (s, e) => DialogResult = true;
             return;
         }
@@ -91,7 +89,6 @@ public partial class ProductEditWindow : Window
 
         try
         {
-            // показываем выбранную картинку, а сохраним её только при нажатии "Сохранить"
             var preview = new System.Windows.Media.Imaging.BitmapImage();
             preview.BeginInit();
             preview.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
@@ -109,7 +106,6 @@ public partial class ProductEditWindow : Window
 
     private void SaveButton_Click(object sender, RoutedEventArgs e)
     {
-        // собираем все ошибки сразу, чтобы пользователь исправил их за один раз
         var errors = new List<string>();
 
         string article = ArticleBox.Text.Trim();
@@ -142,7 +138,6 @@ public partial class ProductEditWindow : Window
             errors.Add("Укажите единицу измерения.");
         }
 
-        // допускаем и запятую, и точку как разделитель
         decimal price = 0;
         if (!decimal.TryParse(PriceBox.Text.Trim().Replace('.', ','), NumberStyles.Number, russian, out price) || price < 0)
         {
@@ -176,7 +171,6 @@ public partial class ProductEditWindow : Window
         {
             using var db = new BikeDriveContext();
 
-            // артикул должен быть уникальным
             bool articleExists = db.Products.Any(p => p.Article == article && p.ProductId != (productId ?? 0));
             if (articleExists)
             {
@@ -219,7 +213,6 @@ public partial class ProductEditWindow : Window
 
             db.SaveChanges();
 
-            // старое фото удаляем только после успешного сохранения
             if (selectedPhotoFile != null)
             {
                 ImageHelper.DeletePhoto(oldPhoto);
@@ -233,7 +226,6 @@ public partial class ProductEditWindow : Window
         }
     }
 
-    // Если производителя ещё нет в справочнике - добавляем
     private int GetManufacturerId(BikeDriveContext db, string name)
     {
         var manufacturer = db.Manufacturers.FirstOrDefault(m => m.ManufacturerName == name);
